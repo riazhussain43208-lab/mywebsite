@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House For Sale</title>  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f2f2f2;
+    }
+
+    nav {
+      background: #0d47a1;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .nav-center {
+      width: 100%;
+      text-align: center;
+    }
+
+    .login-nav-btn {
+      position: absolute;
+      right: 25px;
+      top: 25px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      background: white;
+      color: #0d47a1;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: yellow;
+    }
+
+    .container {
+      width: 90%;
+      margin: auto;
+      margin-top: 30px;
+    }
+
+    .filters {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 250px;
+      float: left;
+      margin-right: 25px;
+    }
+
+    .filters select {
+      padding: 10px;
+      width: 220px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .houses {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h2 {
+      margin-bottom: 10px;
+      color: #0d47a1;
+    }
+
+    .card-content p {
+      margin-bottom: 8px;
+    }
+
+    .auth-box {
+      width: 400px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .auth-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .auth-box button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #0d47a1;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .auth-box button:hover {
+      background: #1565c0;
+    }
+
+    .toggle-btn {
+      margin-top: 15px;
+      background: green !important;
+    }
+
+    .contact, .about {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      background: #0d47a1;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    @media(max-width:768px) {
+      .filters {
+        width: 100%;
+        float: none;
+        margin-right: 0;
+      }
+
+      .houses {
+        grid-template-columns: 1fr;
+      }
+
+      nav h1 {
+        font-size: 28px;
+      }
+
+      .login-nav-btn {
+        position: static;
+        margin: 15px auto 0 auto;
+        display: block;
+      }
+    }
+  </style></head>
+<body>  <nav>
+    <div class="nav-center">
+      <h1>House For Sale</h1><ul>
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+  </ul>
+</div>
+
+<button class="login-nav-btn" onclick="showPage('auth')">
+  Login / Signup
+</button>
+
+  </nav>  <div class="container"><div id="home-page">
+  <div class="filters">
+    <select id="priceFilter" onchange="filterHouses()">
+      <option value="all">All Prices</option>
+      <option value="5-20">5M - 20M</option>
+      <option value="20-50">20M - 50M</option>
+      <option value="50-100">50M - 100M</option>
+    </select>
+
+    <select id="cityFilter" onchange="filterHouses()">
+      <option value="all">All Cities</option>
+      <option value="Lahore">Lahore</option>
+      <option value="Karachi">Karachi</option>
+      <option value="Islamabad">Islamabad</option>
+      <option value="Peshawar">Peshawar</option>
+      <option value="Faisalabad">Faisalabad</option>
+    </select>
+  </div>
+
+  <div class="houses" id="housesContainer"></div>
+</div>
+
+<div id="auth-page" class="hidden">
+  <div class="auth-box">
+    <h2 id="authTitle">Login</h2>
+
+    <input type="email" id="email" placeholder="Enter Gmail" />
+    <input type="password" id="password" placeholder="Enter Password" />
+
+    <input type="password" id="confirmPassword" class="hidden" placeholder="Confirm Password" />
+
+    <button onclick="handleAuth()" id="mainBtn">Login</button>
+
+    <button class="toggle-btn" onclick="toggleAuth()" id="toggleBtn">
+      Create New Account
+    </button>
+  </div>
+</div>
+
+<div id="contact-page" class="hidden">
+  <div class="contact">
+    <h2>Contact Us</h2>
+    <br>
+    <p>Email: support@housemarket.pk</p>
+    <p>Phone: +92 300 1234567</p>
+    <p>Location: Lahore, Pakistan</p>
+  </div>
+</div>
+
+<div id="about-page" class="hidden">
+  <div class="about">
+    <h2>About Website</h2>
+    <br>
+    <p>
+      Pakistan House Market is a property buying and selling platform.
+      Users can login, signup, view houses, filter homes by price and city,
+      and explore property details with images.
+    </p>
+  </div>
+</div>
+
+  </div>  <script>
+    const houses = [
+{name:"Luxury Villa",price:5000000,city:"Lahore",address:"DHA Lahore",image:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1200&auto=format&fit=crop"},
+{name:"Modern House",price:8000000,city:"Karachi",address:"Clifton Karachi",image:"https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&w=1200&auto=format&fit=crop"},
+{name:"Dream Palace",price:12000000,city:"Islamabad",address:"Bahria Islamabad",image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop"},
+{name:"Family Home",price:15000000,city:"Peshawar",address:"University Town",image:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop"},
+{name:"Elegant House",price:18000000,city:"Faisalabad",address:"People Colony",image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop"},
+{name:"Royal Residence",price:20000000,city:"Lahore",address:"Model Town",image:"https://images.unsplash.com/photo-1448630360428-65456885c650?q=80&w=1200&auto=format&fit=crop"},
+{name:"Classic Villa",price:25000000,city:"Karachi",address:"DHA Karachi",image:"https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop"},
+{name:"Grand Home",price:30000000,city:"Islamabad",address:"F-10 Islamabad",image:"https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1200&auto=format&fit=crop"},
+{name:"Peace House",price:35000000,city:"Multan",address:"Cantt Multan",image:"https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?q=80&w=1200&auto=format&fit=crop"},
+{name:"City Villa",price:40000000,city:"Lahore",address:"Johar Town",image:"https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&w=1200&auto=format&fit=crop"},
+{name:"Luxury Palace",price:45000000,city:"Karachi",address:"Gulshan Karachi",image:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop"},
+{name:"Prime Villa",price:50000000,city:"Islamabad",address:"E-11 Islamabad",image:"https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop"},
+{name:"Mega Mansion",price:55000000,city:"Rawalpindi",address:"Saddar Rawalpindi",image:"https://images.unsplash.com/photo-1416331108676-a22ccb276e35?q=80&w=1200&auto=format&fit=crop"},
+{name:"Beautiful Home",price:60000000,city:"Quetta",address:"Jinnah Town",image:"https://images.unsplash.com/photo-1430285561322-7808604715df?q=80&w=1200&auto=format&fit=crop"},
+{name:"Dream Residence",price:65000000,city:"Peshawar",address:"Hayatabad",image:"https://images.unsplash.com/photo-1464146072230-91cabc968266?q=80&w=1200&auto=format&fit=crop"},
+{name:"Golden House",price:70000000,city:"Lahore",address:"DHA Phase 6",image:"https://images.unsplash.com/photo-1472220625704-91e1462799b2?q=80&w=1200&auto=format&fit=crop"},
+{name:"Luxury Mansion",price:75000000,city:"Karachi",address:"North Nazimabad",image:"https://images.unsplash.com/photo-1519643381401-22c77e60520e?q=80&w=1200&auto=format&fit=crop"},
+{name:"Modern Palace",price:80000000,city:"Islamabad",address:"Blue Area",image:"https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?q=80&w=1200&auto=format&fit=crop"},
+{name:"Super Villa",price:85000000,city:"Faisalabad",address:"Canal Road",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop"},
+{name:"Premium House",price:90000000,city:"Multan",address:"Bosan Road",image:"https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=1200&auto=format&fit=crop"},
+{name:"King Palace",price:95000000,city:"Lahore",address:"Gulberg",image:"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop"},
+{name:"Diamond Villa",price:100000000,city:"Karachi",address:"Malir Karachi",image:"https://images.unsplash.com/photo-1560185007-cde436f6a4d0?q=80&w=1200&auto=format&fit=crop"},
+{name:"Elite House",price:27000000,city:"Islamabad",address:"G-13 Islamabad",image:"https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=1200&auto=format&fit=crop"},
+{name:"Smart Home",price:32000000,city:"Rawalpindi",address:"Bahria Rawalpindi",image:"https://images.unsplash.com/photo-1459535653751-d571815e906b?q=80&w=1200&auto=format&fit=crop"},
+{name:"White Villa",price:42000000,city:"Quetta",address:"Airport Road",image:"https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop"}
+];
+
+    const housesContainer = document.getElementById("housesContainer");
+
+    function displayHouses(data) {
+      housesContainer.innerHTML = "";
+
+      data.forEach(house => {
+        housesContainer.innerHTML += `
+          <div class="card">
+            <img src="${house.image}" alt="House">
+
+            <div class="card-content">
+              <h2>${house.name}</h2>
+              <p><strong>Price:</strong> $${house.price}</p>
+              <p><strong>City:</strong> ${house.city}</p>
+              <p><strong>Address:</strong> ${house.address}</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    displayHouses(houses);
+
+    function filterHouses() {
+      const priceValue = document.getElementById("priceFilter").value;
+      const cityValue = document.getElementById("cityFilter").value;
+
+      const filtered = houses.filter(house => {
+        let matchPrice = true;
+        let matchCity = true;
+
+        if (priceValue === "5-20") {
+          matchPrice = house.price >= 5000000 && house.price <= 20000000;
+        }
+
+        if (priceValue === "20-50") {
+          matchPrice = house.price > 20000000 && house.price <= 50000000;
+        }
+
+        if (priceValue === "50-100") {
+          matchPrice = house.price > 50000000 && house.price <= 100000000;
+        }
+
+        if (cityValue !== "all") {
+          matchCity = house.city === cityValue;
+        }
+
+        return matchPrice && matchCity;
+      });
+
+      displayHouses(filtered);
+    }
+
+    let isSignup = false;
+
+    function toggleAuth() {
+      isSignup = !isSignup;
+
+      const title = document.getElementById("authTitle");
+      const confirmPassword = document.getElementById("confirmPassword");
+      const mainBtn = document.getElementById("mainBtn");
+      const toggleBtn = document.getElementById("toggleBtn");
+
+      if (isSignup) {
+        title.innerText = "Signup";
+        confirmPassword.classList.remove("hidden");
+        mainBtn.innerText = "Signup";
+        toggleBtn.innerText = "Go To Login";
+      } else {
+        title.innerText = "Login";
+        confirmPassword.classList.add("hidden");
+        mainBtn.innerText = "Login";
+        toggleBtn.innerText = "Create New Account";
+      }
+    }
+
+    function handleAuth() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      if (isSignup) {
+        if (password !== confirmPassword) {
+          alert("Passwords do not match");
+          return;
+        }
+
+        const exists = users.find(user => user.email === email);
+
+        if (exists) {
+          alert("Account already exists");
+          return;
+        }
+
+        users.push({ email, password });
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("Signup Successful");
+        showPage('home');
+      }
+      else {
+        const validUser = users.find(
+          user => user.email === email && user.password === password
+        );
+
+        if (validUser) {
+          alert("Login Successful");
+          showPage('home');
+        } else {
+          alert("Invalid Email or Password");
+        }
+      }
+    }
+
+    function showPage(page) {
+      document.getElementById("home-page").classList.add("hidden");
+      document.getElementById("auth-page").classList.add("hidden");
+      document.getElementById("contact-page").classList.add("hidden");
+      document.getElementById("about-page").classList.add("hidden");
+
+      if (page === 'home') {
+        document.getElementById("home-page").classList.remove("hidden");
+      }
+
+      if (page === 'auth') {
+        document.getElementById("auth-page").classList.remove("hidden");
+      }
+
+      if (page === 'contact') {
+        document.getElementById("contact-page").classList.remove("hidden");
+      }
+
+      if (page === 'about') {
+        document.getElementById("about-page").classList.remove("hidden");
+      }
+    }
+  </script><footer>
+    <h2>House For Sale</h2>
+    <p style="margin-top:10px;">Buy and Sell Houses Across Pakistan</p>
+    <p style="margin-top:10px;">© 2026 All Rights Reserved</p>
+  </footer></body>
+</html>
